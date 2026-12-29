@@ -1,6 +1,16 @@
-# CP Mistakes Log
+# CP Mistake Logger Archive
 
-| Date | Problem | Rating | Tags | Takeaway |
-| :--- | :--- | :--- | :--- | :--- |
-| 2026-12-30 | [M. Minimum LCM](1000/M_Minimum_LCM.md) | 1000 | math, number theory | So this is the third time, like I am pushing this up and let's see how results a |
-| 2026-12-30 | [C. Learning Bitwise Operations](1300/C_Learning_Bitwise_Operations.md) | 1300 | — | Okay, this is the second time I am trying to push this thing and let's see how t |
+Personal competitive programming post-mortem log for Codeforces (`atharvagupta1714`), synced automatically by the **CP Mistake Logger** Chrome extension and local server.
+
+## How to navigate this repo
+
+- **[LOG.md](LOG.md)** — Full chronological table of logged mistakes, tags, and takeaways.
+- **Rating folders (`1000/`, `1300/`, …)** — Per-problem Markdown notes with WA/AC context and lessons learned.
+- **`data.json`** — Structured JSON records powering the local dashboard (`http://127.0.0.1:10046/`).
+- **`meta.json`** — Local repository metadata (`repo_url`).
+
+## Local workflow
+
+1. Capture problem metadata, tags, and AI-assisted AC code from the Chrome popup.
+2. Pair with your local wrong `.cpp` attempt and takeaway on `http://127.0.0.1:10046/`.
+3. Commit and push to `https://github.com/atharvagupta1714-hash/cp-mistakes`.
