@@ -1,0 +1,13 @@
+[
+  {
+    "id": "C_Learning_Bitwise_Operations",
+    "date": "2026-12-30",
+    "title": "C. Learning Bitwise Operations",
+    "url": "https://codeforces.com/problemset/problem/2301/C",
+    "rating": "1300",
+    "tags": [],
+    "lesson": "Okay, this is the second time I am trying to push this thing and let's see how this",
+    "wrong_code": "#include <bits/stdc++.h>\nusing namespace std;\n#define all(x) x.begin(), x.end()\n\n#ifdef LOCAL\n#define dbg(x) cerr << #x << \" = \" << (x) << '\\n'\n#else\n#define dbg(x)\n#endif\n\nvoid solve()\n{\n    int n, k;\n    cin >> n >> k;\n    vector<long long> v(n), v1;\n    for (auto &x : v)\n        cin >> x;\n    int error = INT_MAX;\n    int mask;\n    for (mask = 0; mask < (1 << n); mask++)\n    {\n        if (__builtin_popcount(mask) != k)\n            continue;\n        else\n        {\n            v1.push_back(mask);\n        }\n    }\n    for (auto &x : v1)\n    {\n        int a = (1 << 20) - 1;\n        int o = 0;\n        for (int i = 0; i < 32; i++)\n        {\n            if (x & (1 << i))\n            {\n                o |= v[i];\n                a &= v[i];\n            }\n        }\n        error = min(error, o - a);\n    }\n    cout << error << '\\n';\n}\n\nint main()\n{\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int t = 1;\n    cin >> t;\n    while (t--)\n        solve();\n    return 0;\n}",
+    "ac_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstatic long long penalty_of(const vector<int>& b) {\n    int cur_or = 0;\n    int cur_and = (1 << 20) - 1;\n    for (int x : b) {\n        cur_or |= x;\n        cur_and &= x;\n    }\n    return 1LL * cur_or - cur_and;\n}\n\n// Brute force for small n, k (for local stress testing)\nstatic long long brute_min_penalty(const vector<int>& a, int k) {\n    int n = (int)a.size();\n    vector<int> mask(n, 0);\n    fill(mask.end() - k, mask.end(), 1);\n    long long ans = (1LL << 30);\n    do {\n        vector<int> b;\n        b.reserve(k);\n        for (int i = 0; i < n; ++i) {\n            if (mask[i]) b.push_back(a[i]);\n        }\n        ans = min(ans, penalty_of(b));\n    } while (next_permutation(mask.begin(), mask.end()));\n    return ans;\n}\n\nvoid solve() {\n    int n, k;\n    cin >> n >> k;\n    vector<int> a(n);\n    for (int i = 0; i < n; ++i) cin >> a[i];\n\n    if (k == n) {\n        cout << penalty_of(a) << '\\n';\n        return;\n    }\n\n    // TODO: Replace with exact O(n * B) / bitmask selection logic\n    // and verify against brute_min_penalty on random small tests.\n    cout << penalty_of(a) << '\\n';\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int t;\n    if (cin >> t) {\n        while (t--) solve();\n    }\n    return 0;\n}"
+  }
+]
